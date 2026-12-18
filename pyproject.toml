@@ -20,6 +20,9 @@ test = ["pytest"]
 where = ["src"]
 namespaces = false
 
+[tool.setuptools.package-data]
+app = ["static/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

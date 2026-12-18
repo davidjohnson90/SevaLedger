@@ -68,8 +68,9 @@ def snapshot(context):
                 result=output, citations=[c.model_dump() for c in context.citations])
 
 
-def run_pipeline(raw_query: str, *, run_id=None, facts=None, dry_run=True,
-                 authorize_exports=False, remind_at=None) -> RunContext:
+def iter_pipeline(raw_query: str, *, run_id=None, facts=None, dry_run=True,
+                  authorize_exports=False, remind_at=None):
+    """Yield the live context and a detached evidence snapshot after each stage."""
     run_id = artifacts.validate_id(run_id or "run-" + "".join(
         secrets.choice(string.ascii_lowercase) for _ in range(20)))
     path = artifacts.RUNS / f"{run_id}.json"
@@ -82,6 +83,7 @@ def run_pipeline(raw_query: str, *, run_id=None, facts=None, dry_run=True,
                          authorize_exports=authorize_exports, remind_at=remind_at)
     trace = dict(run_id=run_id, dry_run=dry_run, stages=[])
     for number, name in enumerate(ORDER, 1):
+        calls = len(context.telemetry)
         module = import_module(f"stages.{number:02d}_{name}")
         try:
             context = module.run(context)
@@ -94,12 +96,23 @@ def run_pipeline(raw_query: str, *, run_id=None, facts=None, dry_run=True,
             context.status = "FAILURE"
             context.explanation = "Stage failed validation or could not write evidence."
         trace["stages"].append(snapshot(context))
-        if previous and number == 1 and previous["stages"][0] != trace["stages"][0]:
-            raise ValueError("Use a new run ID for changed inputs.")
+        trace["stages"][-1]["calls"] = [t.model_dump() for t in context.telemetry[calls:]]
+        if previous and number == 1:
+            original = previous["stages"][0]
+            if any(original[k] != trace["stages"][0][k] for k in ("status", "result")):
+                raise ValueError("Use a new run ID for changed inputs.")
         trace.update(status=context.status, telemetry=[t.model_dump() for t in context.telemetry])
         artifacts.write(path, artifacts.encode(trace))
+        yield context, trace["stages"][-1]
         if context.status != "SUCCESS":
             break
+
+
+def run_pipeline(raw_query: str, *, run_id=None, facts=None, dry_run=True,
+                 authorize_exports=False, remind_at=None) -> RunContext:
+    for context, _ in iter_pipeline(raw_query, run_id=run_id, facts=facts, dry_run=dry_run,
+                                    authorize_exports=authorize_exports, remind_at=remind_at):
+        pass
     return context
 
 

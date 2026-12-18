@@ -4,12 +4,12 @@ Indian citizens and small businesses often have to piece together scheme criteri
 
 SevaLedger aims to explain each decision in English and Tamil, show the supporting rule and official source, and identify what still needs clarification. Hindi and Malayalam are planned extensions.
 
-## Planned architecture
+## Screening pipeline
 
 ```mermaid
 flowchart LR
-    A[01 Understand] --> B[02 Extract] --> C[03 Match] --> D[04 Evaluate]
-    D --> E[05 Explain] --> F[06 Prepare] --> G[07 Track] --> H[08 Automate]
+    A[01 Understand] --> B[02 Specify] --> C[03 Plan] --> D[04 Build]
+    D --> E[05 Verify] --> F[06 Refine] --> G[07 Package] --> H[08 Automate]
 ```
 
 The pipeline turns a request into structured facts, matches schemes and checks rules before preparing next steps. Each verdict carries a `rule_id` and `source_url` from `data/schemes/`. Missing facts stop processing with `NEEDS_INFO`. Ambiguous or conflicting rules trigger `ESCALATE_HUMAN`. Automation requires explicit authorization.
@@ -27,6 +27,51 @@ python -m venv .venv
 ```
 
 On macOS or Linux, use `python3` to create the environment and `.venv/bin/python` for the remaining commands.
+
+## Launch the web demo
+
+Start one Uvicorn process from the repository root. No frontend build, API key or
+external service is required.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+**macOS or Linux**
+
+```sh
+.venv/bin/python -m uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Open [SevaLedger](http://127.0.0.1:8000/). Stop the server with Ctrl+C.
+This local demo holds up to 64 unfinished runs in memory. Each step link expires
+after 15 minutes, on use, or when the server restarts. The browser runs automation
+in preview mode. It writes local traces and successful application packets.
+
+1. Choose **Tamil MSME** and expand **Sample facts**. Select **Step** to run
+   Understand, then **Run remaining**. Each completed stage opens its own
+   overview, JSON, source links and model usage.
+2. Open **07 Package** and select **தமிழ்** or **English**. Download the
+   ActionBundle JSON. Its file hash matches the SHA-256 value in the overview.
+3. Inspect the reminder and webhook preview under **08 Automate**. Choose
+   **Batch screening** to check the ten fixtures and download the CSV.
+4. Try **Farmer** or **NGO trust** to see a stopped run with cited follow-up
+   guidance. Editing a sample question discards the sample facts. Custom queries
+   use only facts the local parser recognizes. Use the CLI for structured inputs.
+
+![Tamil MSME case and eight-stage controls](docs/screening.png)
+
+![Tamil checklist and ActionBundle download](docs/checklist.png)
+
+### Sample outputs
+
+| Synthetic case | Last stage | Saved output |
+| --- | --- | --- |
+| Tamil MSME | 08 Automate | [Run trace](evidence/stage_runs/tamil-msme.json) · [ActionBundle](evidence/stage_runs/tamil-msme/audit_trail.json) |
+| PM-KISAN farmer | 05 Verify | [Exclusion and source](evidence/stage_runs/farmer-pm-kisan.json) |
+| NGO trust | 05 Verify | [Separate registration and donation checks](evidence/stage_runs/ngo-12a-80g.json) |
 
 ## Offline rule screening
 
@@ -95,10 +140,22 @@ days later. This is unrelated to government deadlines.
 
 ## Codex Evidence Pack
 
+With the virtual environment activated, run the compiler from the repository root.
+It runs the full pytest suite, indexes traces, checks audit file hashes, groups
+model attempts by effort and outcome, and inventories prompt files by size and
+hash. It omits raw prompt and test text and returns a nonzero exit code if
+pytest fails.
+
+```sh
+python scripts/build_evidence_pack.py
+```
+
+Open the [compiled evidence pack](evidence/CODEX_EVIDENCE_PACK.md).
+
 | Location | Contents |
 | --- | --- |
 | `evidence/prompts/` | Redacted prompts and template versions |
 | `evidence/stage_runs/` | Per-run stage results, explanations, citations and statuses |
 | `evidence/model_usage.jsonl` | One JSON line per model call, including model, effort and outcome |
 
-Use the same run ID across related records. Redact Aadhaar, PAN and bank account numbers before writing any evidence. The usage log starts empty.
+Use the same run ID across related records. Redact Aadhaar, PAN and bank account numbers before writing any evidence.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SevaLedger · Scheme screening</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 7Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 3v14"/><path d="m5 10 2 2 3-4"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+<symbol id="store" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 9l3-6h14l3 6M2 9q0 6 5 2 3 4 5 0 3 4 5 0 5 4 5-2zM10 21v-6h4v6M9 3 7 9m8-6 2 6"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M12 22v-9Q12 3 22 3q0 10-10 10M12 17Q2 17 2 8q10 0 10 9M6 22h12"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-3 6 7-1 12 6c5-7 15 0 8 7Z"/><path d="M9 12h6m-3-3v6"/></symbol>
+<symbol id="trust" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6H2Zm1 12h18M5 12v6m5-6v6m4-6v6m5-6v6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brand"><i><svg><use href="#book"/></svg></i>SevaLedger</div>
+<div class="bar-actions"><span class="safe"><svg><use href="#shield"/></svg> Dry run</span>
+<button id="batch"><svg><use href="#grid"/></svg>Batch screening</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1>Scheme screening</h1><p>Explore a case from first question to cited action plan.</p></div>
+<svg class="landscape" viewBox="0 0 430 106" aria-hidden="true">
+<circle cx="269" cy="55" r="39" fill="#ffda92"/>
+<g fill="none" stroke="#7da69b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M1 87q70-60 172-13T396 66M35 92q65-47 150-10M74 96q56-41 121-6M111 100q42-30 90-5M320 66q52-44 109 4M334 73q51-39 91-3M345 80q46-35 76-8"/>
+<path d="M109 67V31h29v38m-20-38V19h11v12m-14 9h18m-18 8h18m-18 8h18M145 70V39h20v33M93 65V47h16M148 15q6-6 13 1 7-7 14-2m20 10q5-5 10 0 4-5 9-2"/>
+</g>
+<g stroke="#337568" fill="#f4f7f2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M184 82V49h54v33M178 49l33-19 33 19zm8 6h50m-44 3v16m10-16v16m9-16v16m10-16v16m10-16v16m-51 3h62v6h-62zm31-47V15l15 4-15 4"/>
+<circle cx="211" cy="42" r="3"/>
+<path d="M276 82V57h64v25m-71-25 12-18h54l13 18zm0 0q0 15 13 5 7 9 13 0 7 9 13 0 7 9 13 0 7 9 13 0 14 10 14-5M283 57l8-18m5 18 4-18m8 18V39m13 18-4-18m17 18-8-18M301 82V68h14v14"/>
+<path d="M69 83Q62 43 71 30m-25 9q9-22 25-9-16-2-25 9m25-9q10-22 28-1-14-6-28 1m0 0q18-1 17 20-6-14-17-20m0 0Q52 26 54 53q3-16 17-23M71 30Q67 10 53 12q12 4 18 18M370 82V45m-17 0q2-23 17-25 18 3 19 26 2 19-19 13-21 4-17-14Z" fill="#dceee0"/>
+<path d="M370 81V35m-8 7 8 9 9-10M44 83h349m-147 6h111m-63 6h85" fill="none"/>
+</g></svg>
+</section>
+<div class="workspace">
+<section class="card input">
+<div class="line"><h2>Application</h2><button class="link" id="reset">Reset</button></div>
+<p class="label">Try a sample case</p>
+<div id="samples"></div>
+<label for="query" class="line label">Your question <span>English / தமிழ்</span></label>
+<textarea id="query" maxlength="2000" placeholder="Describe your situation or choose a sample above…"></textarea>
+<details id="facts"><summary>Sample facts</summary><div></div></details>
+<p class="privacy"><svg><use href="#shield"/></svg>Leave out Aadhaar, PAN and bank numbers.</p>
+<div class="buttons"><button class="primary" id="run"><svg><use href="#play"/></svg><span>Run all stages</span></button><button id="step">Step <svg><use href="#next"/></svg></button></div>
+</section>
+<section class="card pipeline">
+<div class="line"><h2>Screening pipeline</h2><span id="progress" aria-live="polite">0 of 8 stages</span></div>
+<nav id="stages" aria-label="Inspect a stage"></nav>
+<div id="notice" role="status" hidden></div>
+<div id="empty">
+<svg viewBox="0 0 220 135" aria-hidden="true">
+<ellipse cx="110" cy="117" rx="85" ry="8" fill="#deebe3"/>
+<circle cx="110" cy="67" r="61" fill="#e2efe7"/>
+<g stroke-linejoin="round" stroke-width="2.3" stroke-linecap="round">
+<g transform="rotate(-12 99 70)" stroke="#63a092" fill="#c2e1d6"><rect x="62" y="22" width="76" height="91" rx="7"/></g>
+<g stroke="#327b6b" fill="#fff"><path d="M85 14h51l19 19v72q0 8-8 8H85q-8 0-8-8V22q0-8 8-8Z"/><path d="M136 14v19h19" fill="#c2e1d6"/>
+<path d="M91 34h22m-22 13h47M91 60h47M91 73h34M91 86h27" stroke="#93baaf" stroke-width="4"/>
+<circle cx="152" cy="88" r="24" fill="#13715d"/><path d="m141 88 7 7 14-15" fill="none" stroke="white" stroke-width="4"/></g>
+<path d="M40 43v14m-7-7h14m132-21v18m-9-9h18M47 82v8m-4-4h8" stroke="#e8a033"/></g></svg>
+<h3>Ready to screen</h3><p>Run all eight stages or step through one at a time.<br>Inspect each result, source and model call here.</p>
+</div>
+<section id="inspector" hidden>
+<div class="line"><h3 id="title"></h3><span id="status"></span></div>
+<p id="explanation"></p><div id="models"></div>
+<div id="tabs"></div><div id="content"></div>
+<button id="download" class="primary" hidden><svg><use href="#down"/></svg>Download ActionBundle</button>
+</section>
+</section>
+</div>
+<footer><span>SevaLedger · Local screening workspace</span><span>Screening results do not guarantee approval.</span></footer>
+</main>
+<dialog id="modal"><div class="line"><h2>Batch screening</h2><button id="close" aria-label="Close">×</button></div><p>Ten synthetic profiles checked against their assigned routes.</p><div id="rows"></div><button class="primary" id="csv"><svg><use href="#down"/></svg>Download CSV</button></dialog>
+</body></html>
