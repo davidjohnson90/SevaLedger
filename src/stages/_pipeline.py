@@ -1,10 +1,12 @@
 """Shared stage sequencing and evidence checks."""
 from functools import wraps
 
+from pydantic import ValidationError
+
 from core.rule_engine import RULES
 from core.schemas import Citation, RunContext, SchemeRule
 
-ORDER = ("understand", "specify", "plan", "build")
+ORDER = ("understand", "specify", "plan", "build", "verify", "refine", "package", "automate")
 
 
 def stage(name):
@@ -20,7 +22,11 @@ def stage(name):
                 context.status = "NEEDS_INFO"
                 context.explanation = " ".join(context.understand.ambiguities)
                 return context
-            context.stage = name
+            try:
+                context.stage = name
+            except ValidationError:
+                return context.model_copy(update={"stage": name, "status": "ESCALATE_HUMAN",
+                                                  "explanation": "Inconsistent prior evidence."})
             try:
                 output, explanation = fn(context)
                 if output is not None:
@@ -31,6 +37,10 @@ def stage(name):
                     context.status = "NEEDS_INFO"
                 if name == "specify":
                     context.citations = [citation(r) for r in output.candidate_schemes]
+                if name == "verify":
+                    context.status = output.status
+                if name == "refine":
+                    context.status = output.after.status
             except Stop as stop:
                 context.status, context.explanation = stop.args
             except (RuntimeError, OSError):

@@ -1,0 +1,481 @@
+{
+  "dry_run": true,
+  "run_id": "ngo-12a-80g",
+  "stages": [
+    {
+      "citations": [],
+      "explanation": "Request and stated facts captured.",
+      "result": {
+        "ambiguities": [],
+        "profile": {
+          "detected_locale": "en-IN",
+          "extracted_fields": {
+            "activities_started": false,
+            "documents": [
+              "self_certified_trust_deed",
+              "proposed_activities_note"
+            ],
+            "previous_registration_12a_12aa_12ab_10_23c_or_332": false,
+            "purpose": "[omitted]",
+            "registered_in_india": true,
+            "registered_npo": false,
+            "topics": [
+              "trust"
+            ]
+          }
+        }
+      },
+      "stage": "understand",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "ngo_provisional_registration.registered_in_india.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.purpose.in",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.registered_npo.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        }
+      ],
+      "explanation": "Candidate evidence locked.",
+      "result": {
+        "candidate_schemes": [
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "ngo_provisional_registration.registered_in_india.eq",
+            "scheme_id": "ngo_provisional_registration",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "ngo_provisional_registration.purpose.in",
+            "scheme_id": "ngo_provisional_registration",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+            "scheme_id": "ngo_provisional_registration",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "ngo_provisional_registration.activities_started.not_excluded",
+            "scheme_id": "ngo_provisional_registration",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [
+              "self_certified_trust_deed",
+              "proposed_activities_note"
+            ],
+            "rule_id": "ngo_provisional_registration.trust_application.has_doc",
+            "scheme_id": "ngo_provisional_registration",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "ngo_provisional_donation_approval.registered_npo.eq",
+            "scheme_id": "ngo_provisional_donation_approval",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded",
+            "scheme_id": "ngo_provisional_donation_approval",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [
+              "self_certified_trust_deed",
+              "proposed_activities_note"
+            ],
+            "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc",
+            "scheme_id": "ngo_provisional_donation_approval",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+          }
+        ],
+        "jurisdictions": [
+          "IN",
+          "IN-TN"
+        ],
+        "locked_rule_ids": [
+          "ngo_provisional_registration.registered_in_india.eq",
+          "ngo_provisional_registration.purpose.in",
+          "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+          "ngo_provisional_registration.activities_started.not_excluded",
+          "ngo_provisional_registration.trust_application.has_doc",
+          "ngo_provisional_donation_approval.registered_npo.eq",
+          "ngo_provisional_donation_approval.activities_started.not_excluded",
+          "ngo_provisional_donation_approval.trust_application.has_doc"
+        ]
+      },
+      "stage": "specify",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "ngo_provisional_registration.registered_in_india.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.purpose.in",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.registered_npo.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        }
+      ],
+      "explanation": "Verification checks ordered.",
+      "result": {
+        "edge_case_checks": [],
+        "human_checkpoints": [
+          "ngo_provisional_registration.trust_application.has_doc — Verify applicable documents against originals or portal records.",
+          "ngo_provisional_donation_approval.trust_application.has_doc — Verify applicable documents against originals or portal records."
+        ],
+        "steps": [
+          {
+            "check": "registered_in_india eq True",
+            "order": 1,
+            "rule_id": "ngo_provisional_registration.registered_in_india.eq"
+          },
+          {
+            "check": "purpose in ['charitable', 'religious']",
+            "order": 2,
+            "rule_id": "ngo_provisional_registration.purpose.in"
+          },
+          {
+            "check": "previous_registration_12a_12aa_12ab_10_23c_or_332 not_excluded False",
+            "order": 3,
+            "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded"
+          },
+          {
+            "check": "activities_started not_excluded False",
+            "order": 4,
+            "rule_id": "ngo_provisional_registration.activities_started.not_excluded"
+          },
+          {
+            "check": "registered_npo eq True",
+            "order": 5,
+            "rule_id": "ngo_provisional_donation_approval.registered_npo.eq"
+          },
+          {
+            "check": "activities_started not_excluded False",
+            "order": 6,
+            "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded"
+          },
+          {
+            "check": "has_doc self_certified_trust_deed, proposed_activities_note",
+            "order": 7,
+            "rule_id": "ngo_provisional_registration.trust_application.has_doc"
+          },
+          {
+            "check": "has_doc self_certified_trust_deed, proposed_activities_note",
+            "order": 8,
+            "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc"
+          }
+        ]
+      },
+      "stage": "plan",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "ngo_provisional_registration.registered_in_india.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.purpose.in",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.registered_npo.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        }
+      ],
+      "explanation": "Draft checklists prepared. Eligibility has not been verified.",
+      "result": {
+        "packets": [
+          {
+            "checklist_text": {
+              "en": "Provisional registration\nPrepare the following documents.\n- [ ] Self-certified trust deed\n- [ ] Proposed activities note\n[ngo_provisional_registration.trust_application.has_doc](https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106)",
+              "ta": "தற்காலிகப் பதிவு\nபின்வரும் ஆவணங்களைத் தயார் செய்யவும்.\n- [ ] சுய சான்றொப்பமிட்ட அறக்கட்டளைப் பத்திரம்\n- [ ] திட்டமிட்ட செயல்பாடுகள் பற்றிய குறிப்பு\n[ngo_provisional_registration.trust_application.has_doc](https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106)"
+            },
+            "citations": [
+              {
+                "rule_id": "ngo_provisional_registration.registered_in_india.eq",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              },
+              {
+                "rule_id": "ngo_provisional_registration.purpose.in",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              },
+              {
+                "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              },
+              {
+                "rule_id": "ngo_provisional_registration.activities_started.not_excluded",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              },
+              {
+                "rule_id": "ngo_provisional_registration.trust_application.has_doc",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              }
+            ],
+            "document_checklist": [
+              "self_certified_trust_deed",
+              "proposed_activities_note"
+            ],
+            "field_mappings": {
+              "proposed_activities": "proposed_activities_note",
+              "trust_details": "self_certified_trust_deed"
+            },
+            "scheme_id": "ngo_provisional_registration"
+          },
+          {
+            "checklist_text": {
+              "en": "Provisional donation approval\nPrepare the following documents.\n- [ ] Self-certified trust deed\n- [ ] Proposed activities note\n[ngo_provisional_donation_approval.trust_application.has_doc](https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106)",
+              "ta": "நன்கொடைக்கான தற்காலிக ஒப்புதல்\nபின்வரும் ஆவணங்களைத் தயார் செய்யவும்.\n- [ ] சுய சான்றொப்பமிட்ட அறக்கட்டளைப் பத்திரம்\n- [ ] திட்டமிட்ட செயல்பாடுகள் பற்றிய குறிப்பு\n[ngo_provisional_donation_approval.trust_application.has_doc](https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106)"
+            },
+            "citations": [
+              {
+                "rule_id": "ngo_provisional_donation_approval.registered_npo.eq",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              },
+              {
+                "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              },
+              {
+                "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc",
+                "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+              }
+            ],
+            "document_checklist": [
+              "self_certified_trust_deed",
+              "proposed_activities_note"
+            ],
+            "field_mappings": {
+              "proposed_activities": "proposed_activities_note",
+              "trust_details": "self_certified_trust_deed"
+            },
+            "scheme_id": "ngo_provisional_donation_approval"
+          }
+        ]
+      },
+      "stage": "build",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "ngo_provisional_registration.registered_in_india.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.purpose.in",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_registration.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.registered_npo.eq",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        },
+        {
+          "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc",
+          "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+        }
+      ],
+      "explanation": "One or more screened requirements failed.",
+      "result": {
+        "explanation": "One or more screened requirements failed.",
+        "passing_routes": [
+          "ngo_provisional_registration"
+        ],
+        "remediation_steps": [
+          "Confirm NPO registration before seeking provisional donation approval. நன்கொடைக்கான தற்காலிக ஒப்புதலைக் கோரும் முன் தொண்டு நிறுவனப் பதிவை உறுதிப்படுத்தவும். [ngo_provisional_donation_approval.registered_npo.eq](https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106)"
+        ],
+        "route_statuses": {
+          "ngo_provisional_donation_approval": "FAILURE",
+          "ngo_provisional_registration": "SUCCESS"
+        },
+        "status": "FAILURE",
+        "verdicts": [
+          {
+            "explanation": "Checked registered_in_india eq True.",
+            "rule_id": "ngo_provisional_registration.registered_in_india.eq",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked purpose in ['charitable', 'religious'].",
+            "rule_id": "ngo_provisional_registration.purpose.in",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked previous_registration_12a_12aa_12ab_10_23c_or_332 not_excluded False.",
+            "rule_id": "ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked activities_started not_excluded False.",
+            "rule_id": "ngo_provisional_registration.activities_started.not_excluded",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked registered_npo eq True.",
+            "rule_id": "ngo_provisional_donation_approval.registered_npo.eq",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "FAIL"
+          },
+          {
+            "explanation": "Checked activities_started not_excluded False.",
+            "rule_id": "ngo_provisional_donation_approval.activities_started.not_excluded",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Listed documents reported present.",
+            "rule_id": "ngo_provisional_registration.trust_application.has_doc",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Listed documents reported present.",
+            "rule_id": "ngo_provisional_donation_approval.trust_application.has_doc",
+            "source_url": "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106",
+            "verdict": "PASS"
+          }
+        ]
+      },
+      "stage": "verify",
+      "status": "FAILURE"
+    }
+  ],
+  "status": "FAILURE",
+  "telemetry": [
+    {
+      "latency_ms": 16,
+      "model_name": "local-low",
+      "rationale": "extraction uses low effort",
+      "reasoning_effort": "low",
+      "stage": "01",
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    {
+      "latency_ms": 0,
+      "model_name": "local-medium",
+      "rationale": "scheme_matching uses medium effort",
+      "reasoning_effort": "medium",
+      "stage": "02",
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    {
+      "latency_ms": 0,
+      "model_name": "local-high",
+      "rationale": "edge_case_audit uses high effort",
+      "reasoning_effort": "high",
+      "stage": "05",
+      "tokens_in": 0,
+      "tokens_out": 0
+    }
+  ]
+}

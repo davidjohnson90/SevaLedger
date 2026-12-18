@@ -132,13 +132,17 @@ def evaluate(scheme_id: str, profile: UserProfile) -> VerifyOutput:
         verdicts.append(verdict)
         if verdict.verdict in ("PASS", "FAIL"):
             groups.setdefault((rule.field, rule.operator), []).append(verdict)
-    if not verdicts:
-        return VerifyOutput(status="ESCALATE_HUMAN", explanation="No applicable evidence.")
     for group in groups.values():
         if len({v.verdict for v in group}) > 1:
             for v in group:
                 v.verdict = "CONFLICT"
                 v.explanation = "Sources disagree. " + v.explanation
+    return summarize(verdicts)
+
+
+def summarize(verdicts: list[RuleVerdict]) -> VerifyOutput:
+    if not verdicts:
+        return VerifyOutput(status="ESCALATE_HUMAN", explanation="No applicable evidence.")
     decisions = {v.verdict for v in verdicts}
     if "CONFLICT" in decisions:
         status, message = "ESCALATE_HUMAN", "Conflicting sources require review."

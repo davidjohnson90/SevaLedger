@@ -141,8 +141,11 @@ class RuleVerdict(Citation):
     explanation: Text
 
 
-class VerifyOutput(Contract):
+class AuditReport(Contract):
     verdicts: list[RuleVerdict] = Field(default_factory=list)
+    route_statuses: dict[Text, Text] = Field(default_factory=dict)
+    remediation_steps: list[Text] = Field(default_factory=list)
+    passing_routes: list[Text] = Field(default_factory=list)
     status: Literal["SUCCESS", "FAILURE", "NEEDS_INFO", "ESCALATE_HUMAN"]
     explanation: Text
 
@@ -163,17 +166,25 @@ class VerifyOutput(Contract):
         return self
 
 
+VerifyOutput = AuditReport
+
+
 class RefineOutput(Contract):
+    before: AuditReport | None = None
+    after: AuditReport | None = None
     remediation_steps: list[Text]
     alternative_eligible_schemes: list[SchemeRule]
     re_verification_status: Literal["PENDING", "PASS", "FAIL", "NEEDS_INFO", "ESCALATE_HUMAN"]
 
 
-class PackageOutput(Contract):
+class ActionBundle(Contract):
     markdown_summary: BilingualText
     action_bundle: dict[Text, JsonValue]
     audit_trail_hash: Text
     citations: list[Citation]
+
+
+PackageOutput = ActionBundle
 
 
 class FollowUpTask(Contract):
@@ -182,6 +193,8 @@ class FollowUpTask(Contract):
 
 
 class AutomateOutput(Contract):
+    payload: dict[Text, JsonValue] = Field(default_factory=dict)
+    batch_rows: list[dict[Text, JsonValue]] = Field(default_factory=list)
     follow_up_tasks: list[FollowUpTask]
     reminders: list[Text]
     batch_csv_export_path: Text | None = None
@@ -197,6 +210,9 @@ class AutomateOutput(Contract):
 
 class RunContext(Contract):
     run_id: Text
+    dry_run: bool = True
+    authorize_exports: bool = False
+    remind_at: Text | None = None
     raw_query: str = Field(default="", repr=False)
     stage: str | None = None
     status: Literal["SUCCESS", "NEEDS_INFO", "ESCALATE_HUMAN", "FAILURE"] | None = None
@@ -245,6 +261,8 @@ class RunContext(Contract):
                         raise ValueError("Verdict does not match locked evidence")
                 if self.refine and self.verify.status != "SUCCESS":
                     raise ValueError("Verification did not succeed")
+                if self.package and self.refine.re_verification_status != "PASS":
+                    raise ValueError("Re-verification did not succeed")
                 if self.package:
                     cited = {(c.rule_id, c.source_url) for c in self.package.citations}
                     if any((v.rule_id, v.source_url) not in cited for v in self.verify.verdicts):

@@ -1,0 +1,544 @@
+{
+  "dry_run": true,
+  "run_id": "farmer-pm-kisan",
+  "stages": [
+    {
+      "citations": [],
+      "explanation": "Request and stated facts captured.",
+      "result": {
+        "ambiguities": [],
+        "profile": {
+          "detected_locale": "ta-IN",
+          "extracted_fields": {
+            "documents": [
+              "land_record_details",
+              "aadhaar_copy",
+              "passbook_copy"
+            ],
+            "ekyc_complete": true,
+            "family_covered_pension_ge_10000_except_mts_class_iv_group_d": false,
+            "family_covered_public_employee_except_mts_class_iv_group_d": false,
+            "family_current_or_former_constitutional_post": false,
+            "family_listed_elected_or_ministerial_office": false,
+            "family_listed_registered_practising_professional": false,
+            "family_paid_income_tax_last_assessment_year": true,
+            "institutional_landholder": false,
+            "landholding_farmer_family": true,
+            "topics": [
+              "farmer"
+            ]
+          }
+        }
+      },
+      "stage": "understand",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "pm_kisan.landholding_farmer_family.eq",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.institutional_landholder.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.self_registration.has_doc",
+          "source_url": "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2"
+        },
+        {
+          "rule_id": "pm_kisan.ekyc_complete.eq",
+          "source_url": "https://pmkisan.gov.in/?frmapp=yes"
+        }
+      ],
+      "explanation": "Candidate evidence locked.",
+      "result": {
+        "candidate_schemes": [
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.landholding_farmer_family.eq",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.institutional_landholder.not_excluded",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [
+              "land_record_details",
+              "aadhaar_copy",
+              "passbook_copy"
+            ],
+            "rule_id": "pm_kisan.self_registration.has_doc",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2"
+          },
+          {
+            "jurisdiction": "IN",
+            "required_docs": [],
+            "rule_id": "pm_kisan.ekyc_complete.eq",
+            "scheme_id": "pm_kisan",
+            "source_url": "https://pmkisan.gov.in/?frmapp=yes"
+          }
+        ],
+        "jurisdictions": [
+          "IN",
+          "IN-TN"
+        ],
+        "locked_rule_ids": [
+          "pm_kisan.landholding_farmer_family.eq",
+          "pm_kisan.institutional_landholder.not_excluded",
+          "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+          "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+          "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+          "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+          "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+          "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+          "pm_kisan.self_registration.has_doc",
+          "pm_kisan.ekyc_complete.eq"
+        ]
+      },
+      "stage": "specify",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "pm_kisan.landholding_farmer_family.eq",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.institutional_landholder.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.self_registration.has_doc",
+          "source_url": "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2"
+        },
+        {
+          "rule_id": "pm_kisan.ekyc_complete.eq",
+          "source_url": "https://pmkisan.gov.in/?frmapp=yes"
+        }
+      ],
+      "explanation": "Verification checks ordered.",
+      "result": {
+        "edge_case_checks": [],
+        "human_checkpoints": [
+          "pm_kisan.ekyc_complete.eq — Confirm eKYC on the official portal.",
+          "pm_kisan.self_registration.has_doc — Verify applicable documents against originals or portal records."
+        ],
+        "steps": [
+          {
+            "check": "landholding_farmer_family eq True",
+            "order": 1,
+            "rule_id": "pm_kisan.landholding_farmer_family.eq"
+          },
+          {
+            "check": "institutional_landholder not_excluded False",
+            "order": 2,
+            "rule_id": "pm_kisan.institutional_landholder.not_excluded"
+          },
+          {
+            "check": "family_paid_income_tax_last_assessment_year not_excluded False",
+            "order": 3,
+            "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded"
+          },
+          {
+            "check": "family_current_or_former_constitutional_post not_excluded False",
+            "order": 4,
+            "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded"
+          },
+          {
+            "check": "family_listed_elected_or_ministerial_office not_excluded False",
+            "order": 5,
+            "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded"
+          },
+          {
+            "check": "family_covered_public_employee_except_mts_class_iv_group_d not_excluded False",
+            "order": 6,
+            "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded"
+          },
+          {
+            "check": "family_covered_pension_ge_10000_except_mts_class_iv_group_d not_excluded False",
+            "order": 7,
+            "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded"
+          },
+          {
+            "check": "family_listed_registered_practising_professional not_excluded False",
+            "order": 8,
+            "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded"
+          },
+          {
+            "check": "ekyc_complete eq True",
+            "order": 9,
+            "rule_id": "pm_kisan.ekyc_complete.eq"
+          },
+          {
+            "check": "has_doc land_record_details, aadhaar_copy, passbook_copy",
+            "order": 10,
+            "rule_id": "pm_kisan.self_registration.has_doc"
+          }
+        ]
+      },
+      "stage": "plan",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "pm_kisan.landholding_farmer_family.eq",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.institutional_landholder.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.self_registration.has_doc",
+          "source_url": "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2"
+        },
+        {
+          "rule_id": "pm_kisan.ekyc_complete.eq",
+          "source_url": "https://pmkisan.gov.in/?frmapp=yes"
+        }
+      ],
+      "explanation": "Draft checklists prepared. Eligibility has not been verified.",
+      "result": {
+        "packets": [
+          {
+            "checklist_text": {
+              "en": "pm_kisan\nPrepare the following documents.\n- [ ] Land record details\n- [ ] Aadhaar copy\n- [ ] Passbook copy\n[pm_kisan.self_registration.has_doc](https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2)",
+              "ta": "pm_kisan\nபின்வரும் ஆவணங்களைத் தயார் செய்யவும்.\n- [ ] நிலப் பதிவின் விவரங்கள்\n- [ ] ஆதார் நகல்\n- [ ] வங்கிக் கணக்குப் புத்தக நகல்\n[pm_kisan.self_registration.has_doc](https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2)"
+            },
+            "citations": [
+              {
+                "rule_id": "pm_kisan.landholding_farmer_family.eq",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.institutional_landholder.not_excluded",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+                "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+              },
+              {
+                "rule_id": "pm_kisan.ekyc_complete.eq",
+                "source_url": "https://pmkisan.gov.in/?frmapp=yes"
+              },
+              {
+                "rule_id": "pm_kisan.self_registration.has_doc",
+                "source_url": "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2"
+              }
+            ],
+            "document_checklist": [
+              "land_record_details",
+              "aadhaar_copy",
+              "passbook_copy"
+            ],
+            "field_mappings": {
+              "bank_details": "passbook_copy",
+              "identity": "aadhaar_copy",
+              "landholding_farmer_family": "land_record_details"
+            },
+            "scheme_id": "pm_kisan"
+          }
+        ]
+      },
+      "stage": "build",
+      "status": "SUCCESS"
+    },
+    {
+      "citations": [
+        {
+          "rule_id": "pm_kisan.landholding_farmer_family.eq",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.institutional_landholder.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+          "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3"
+        },
+        {
+          "rule_id": "pm_kisan.self_registration.has_doc",
+          "source_url": "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2"
+        },
+        {
+          "rule_id": "pm_kisan.ekyc_complete.eq",
+          "source_url": "https://pmkisan.gov.in/?frmapp=yes"
+        }
+      ],
+      "explanation": "One or more screened requirements failed.",
+      "result": {
+        "explanation": "One or more screened requirements failed.",
+        "passing_routes": [],
+        "remediation_steps": [
+          "Check the family's last assessment-year tax records. If the payment is confirmed, this exclusion applies. கடந்த மதிப்பீட்டு ஆண்டின் குடும்ப வருமான வரிப் பதிவுகளைச் சரிபார்க்கவும். வரி செலுத்தியது உறுதியானால் இந்த விலக்கு பொருந்தும். [pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded](https://www.pmkisan.gov.in/?form=MG0AV3)"
+        ],
+        "route_statuses": {
+          "pm_kisan": "FAILURE"
+        },
+        "status": "FAILURE",
+        "verdicts": [
+          {
+            "explanation": "Checked landholding_farmer_family eq True.",
+            "rule_id": "pm_kisan.landholding_farmer_family.eq",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked institutional_landholder not_excluded False.",
+            "rule_id": "pm_kisan.institutional_landholder.not_excluded",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked family_paid_income_tax_last_assessment_year not_excluded False.",
+            "rule_id": "pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "FAIL"
+          },
+          {
+            "explanation": "Checked family_current_or_former_constitutional_post not_excluded False.",
+            "rule_id": "pm_kisan.family_current_or_former_constitutional_post.not_excluded",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked family_listed_elected_or_ministerial_office not_excluded False.",
+            "rule_id": "pm_kisan.family_listed_elected_or_ministerial_office.not_excluded",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked family_covered_public_employee_except_mts_class_iv_group_d not_excluded False.",
+            "rule_id": "pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked family_covered_pension_ge_10000_except_mts_class_iv_group_d not_excluded False.",
+            "rule_id": "pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked family_listed_registered_practising_professional not_excluded False.",
+            "rule_id": "pm_kisan.family_listed_registered_practising_professional.not_excluded",
+            "source_url": "https://www.pmkisan.gov.in/?form=MG0AV3",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Checked ekyc_complete eq True.",
+            "rule_id": "pm_kisan.ekyc_complete.eq",
+            "source_url": "https://pmkisan.gov.in/?frmapp=yes",
+            "verdict": "PASS"
+          },
+          {
+            "explanation": "Listed documents reported present.",
+            "rule_id": "pm_kisan.self_registration.has_doc",
+            "source_url": "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2",
+            "verdict": "PASS"
+          }
+        ]
+      },
+      "stage": "verify",
+      "status": "FAILURE"
+    }
+  ],
+  "status": "FAILURE",
+  "telemetry": [
+    {
+      "latency_ms": 46,
+      "model_name": "local-low",
+      "rationale": "extraction uses low effort",
+      "reasoning_effort": "low",
+      "stage": "01",
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    {
+      "latency_ms": 0,
+      "model_name": "local-medium",
+      "rationale": "scheme_matching uses medium effort",
+      "reasoning_effort": "medium",
+      "stage": "02",
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    {
+      "latency_ms": 0,
+      "model_name": "local-high",
+      "rationale": "edge_case_audit uses high effort",
+      "reasoning_effort": "high",
+      "stage": "05",
+      "tokens_in": 0,
+      "tokens_out": 0
+    }
+  ]
+}

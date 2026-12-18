@@ -1,0 +1,267 @@
+{
+  "audit": {
+    "after": {
+      "explanation": "Listed checks passed. This does not establish eligibility.",
+      "passing_routes": [
+        "fssai_basic",
+        "udyam_micro",
+        "udyam_small_ceiling",
+        "udyam_medium_ceiling"
+      ],
+      "remediation_steps": [],
+      "route_statuses": {
+        "fssai_basic": "SUCCESS",
+        "udyam_medium_ceiling": "SUCCESS",
+        "udyam_micro": "SUCCESS",
+        "udyam_small_ceiling": "SUCCESS"
+      },
+      "status": "SUCCESS",
+      "verdicts": [
+        {
+          "explanation": "Checked annual_turnover_inr lte 15000000.",
+          "rule_id": "fssai_basic.annual_turnover_inr.lte",
+          "source_url": "https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked plant_equipment_investment_inr lte 25000000.",
+          "rule_id": "udyam_micro.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked classification_turnover_inr lte 100000000.",
+          "rule_id": "udyam_micro.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked plant_equipment_investment_inr lte 250000000.",
+          "rule_id": "udyam_small_ceiling.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked classification_turnover_inr lte 1000000000.",
+          "rule_id": "udyam_small_ceiling.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked plant_equipment_investment_inr lte 1250000000.",
+          "rule_id": "udyam_medium_ceiling.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked classification_turnover_inr lte 5000000000.",
+          "rule_id": "udyam_medium_ceiling.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Listed documents reported present.",
+          "rule_id": "fssai_basic.registration.has_doc",
+          "source_url": "https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "alternative_eligible_schemes": [],
+    "before": {
+      "explanation": "Listed checks passed. This does not establish eligibility.",
+      "passing_routes": [
+        "fssai_basic",
+        "udyam_micro",
+        "udyam_small_ceiling",
+        "udyam_medium_ceiling"
+      ],
+      "remediation_steps": [],
+      "route_statuses": {
+        "fssai_basic": "SUCCESS",
+        "udyam_medium_ceiling": "SUCCESS",
+        "udyam_micro": "SUCCESS",
+        "udyam_small_ceiling": "SUCCESS"
+      },
+      "status": "SUCCESS",
+      "verdicts": [
+        {
+          "explanation": "Checked annual_turnover_inr lte 15000000.",
+          "rule_id": "fssai_basic.annual_turnover_inr.lte",
+          "source_url": "https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked plant_equipment_investment_inr lte 25000000.",
+          "rule_id": "udyam_micro.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked classification_turnover_inr lte 100000000.",
+          "rule_id": "udyam_micro.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked plant_equipment_investment_inr lte 250000000.",
+          "rule_id": "udyam_small_ceiling.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked classification_turnover_inr lte 1000000000.",
+          "rule_id": "udyam_small_ceiling.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked plant_equipment_investment_inr lte 1250000000.",
+          "rule_id": "udyam_medium_ceiling.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Checked classification_turnover_inr lte 5000000000.",
+          "rule_id": "udyam_medium_ceiling.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/",
+          "verdict": "PASS"
+        },
+        {
+          "explanation": "Listed documents reported present.",
+          "rule_id": "fssai_basic.registration.has_doc",
+          "source_url": "https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "re_verification_status": "PASS",
+    "remediation_steps": []
+  },
+  "citations": [
+    {
+      "rule_id": "fssai_basic.annual_turnover_inr.lte",
+      "source_url": "https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1"
+    },
+    {
+      "rule_id": "fssai_basic.registration.has_doc",
+      "source_url": "https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1"
+    },
+    {
+      "rule_id": "udyam_micro.plant_equipment_investment_inr.lte",
+      "source_url": "https://udyamregistration.gov.in/"
+    },
+    {
+      "rule_id": "udyam_micro.classification_turnover_inr.lte",
+      "source_url": "https://udyamregistration.gov.in/"
+    },
+    {
+      "rule_id": "udyam_small_ceiling.plant_equipment_investment_inr.lte",
+      "source_url": "https://udyamregistration.gov.in/"
+    },
+    {
+      "rule_id": "udyam_small_ceiling.classification_turnover_inr.lte",
+      "source_url": "https://udyamregistration.gov.in/"
+    },
+    {
+      "rule_id": "udyam_medium_ceiling.plant_equipment_investment_inr.lte",
+      "source_url": "https://udyamregistration.gov.in/"
+    },
+    {
+      "rule_id": "udyam_medium_ceiling.classification_turnover_inr.lte",
+      "source_url": "https://udyamregistration.gov.in/"
+    }
+  ],
+  "human_checkpoints": [
+    "fssai_basic.registration.has_doc — Verify applicable documents against originals or portal records."
+  ],
+  "markdown": {
+    "en": "# Application checklist\n\nListed checks passed. The authority makes the final decision.\n\n## fssai_basic\n\nPrepare the following documents.\n- [ ] Photograph\n- [ ] Government photo ID\n[fssai_basic.registration.has_doc](https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1)\n\n## udyam_micro\n\nNo checklist is recorded here. Confirm documents on the portal.\n\n## udyam_small_ceiling\n\nNo checklist is recorded here. Confirm documents on the portal.\n\n## udyam_medium_ceiling\n\nNo checklist is recorded here. Confirm documents on the portal.\n\n| Route | Check | Result | Source |\n|---|---|---|---|\n| fssai_basic | annual turnover inr ≤ ₹15,000,000 | PASS | [fssai_basic.annual_turnover_inr.lte](https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1) |\n| udyam_micro | plant equipment investment inr ≤ ₹25,000,000 | PASS | [udyam_micro.plant_equipment_investment_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_micro | classification turnover inr ≤ ₹100,000,000 | PASS | [udyam_micro.classification_turnover_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_small_ceiling | plant equipment investment inr ≤ ₹250,000,000 | PASS | [udyam_small_ceiling.plant_equipment_investment_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_small_ceiling | classification turnover inr ≤ ₹1,000,000,000 | PASS | [udyam_small_ceiling.classification_turnover_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_medium_ceiling | plant equipment investment inr ≤ ₹1,250,000,000 | PASS | [udyam_medium_ceiling.plant_equipment_investment_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_medium_ceiling | classification turnover inr ≤ ₹5,000,000,000 | PASS | [udyam_medium_ceiling.classification_turnover_inr.lte](https://udyamregistration.gov.in/) |\n| fssai_basic | Listed documents present | PASS | [fssai_basic.registration.has_doc](https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1) |\n",
+    "ta": "# விண்ணப்பப் பட்டியல்\n\nபட்டியலிட்ட சோதனைகள் நிறைவேறின. இறுதி ஒப்புதல் அதிகாரிகளிடம் உள்ளது.\n\n## fssai_basic\n\nபின்வரும் ஆவணங்களைத் தயார் செய்யவும்.\n- [ ] புகைப்படம்\n- [ ] அரசு வழங்கிய புகைப்பட அடையாள அட்டை\n[fssai_basic.registration.has_doc](https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1)\n\n## udyam_micro\n\nஇங்கு ஆவணப் பட்டியல் இல்லை. இணையதளத்தில் சரிபார்க்கவும்.\n\n## udyam_small_ceiling\n\nஇங்கு ஆவணப் பட்டியல் இல்லை. இணையதளத்தில் சரிபார்க்கவும்.\n\n## udyam_medium_ceiling\n\nஇங்கு ஆவணப் பட்டியல் இல்லை. இணையதளத்தில் சரிபார்க்கவும்.\n\n| திட்டம் | சோதனை | முடிவு | ஆதாரம் |\n|---|---|---|---|\n| fssai_basic | ஆண்டு விற்றுமுதல் ≤ ₹15,000,000 | நிறைவேறியது | [fssai_basic.annual_turnover_inr.lte](https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1) |\n| udyam_micro | இயந்திரங்கள் மற்றும் உபகரணங்களுக்கான முதலீடு ≤ ₹25,000,000 | நிறைவேறியது | [udyam_micro.plant_equipment_investment_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_micro | வகைப்பாட்டுக்கான விற்றுமுதல் ≤ ₹100,000,000 | நிறைவேறியது | [udyam_micro.classification_turnover_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_small_ceiling | இயந்திரங்கள் மற்றும் உபகரணங்களுக்கான முதலீடு ≤ ₹250,000,000 | நிறைவேறியது | [udyam_small_ceiling.plant_equipment_investment_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_small_ceiling | வகைப்பாட்டுக்கான விற்றுமுதல் ≤ ₹1,000,000,000 | நிறைவேறியது | [udyam_small_ceiling.classification_turnover_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_medium_ceiling | இயந்திரங்கள் மற்றும் உபகரணங்களுக்கான முதலீடு ≤ ₹1,250,000,000 | நிறைவேறியது | [udyam_medium_ceiling.plant_equipment_investment_inr.lte](https://udyamregistration.gov.in/) |\n| udyam_medium_ceiling | வகைப்பாட்டுக்கான விற்றுமுதல் ≤ ₹5,000,000,000 | நிறைவேறியது | [udyam_medium_ceiling.classification_turnover_inr.lte](https://udyamregistration.gov.in/) |\n| fssai_basic | ஆவணங்கள் உள்ளன | நிறைவேறியது | [fssai_basic.registration.has_doc](https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1) |\n"
+  },
+  "packets": [
+    {
+      "checklist_text": {
+        "en": "fssai_basic\nPrepare the following documents.\n- [ ] Photograph\n- [ ] Government photo ID\n[fssai_basic.registration.has_doc](https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1)",
+        "ta": "fssai_basic\nபின்வரும் ஆவணங்களைத் தயார் செய்யவும்.\n- [ ] புகைப்படம்\n- [ ] அரசு வழங்கிய புகைப்பட அடையாள அட்டை\n[fssai_basic.registration.has_doc](https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1)"
+      },
+      "citations": [
+        {
+          "rule_id": "fssai_basic.annual_turnover_inr.lte",
+          "source_url": "https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1"
+        },
+        {
+          "rule_id": "fssai_basic.registration.has_doc",
+          "source_url": "https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1"
+        }
+      ],
+      "document_checklist": [
+        "photo",
+        "government_photo_id"
+      ],
+      "field_mappings": {
+        "applicant_photo": "photo",
+        "identity": "government_photo_id"
+      },
+      "scheme_id": "fssai_basic"
+    },
+    {
+      "checklist_text": {
+        "en": "udyam_micro\nNo checklist is recorded here. Confirm documents on the portal.",
+        "ta": "udyam_micro\nஇங்கு ஆவணப் பட்டியல் இல்லை. இணையதளத்தில் சரிபார்க்கவும்."
+      },
+      "citations": [
+        {
+          "rule_id": "udyam_micro.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/"
+        },
+        {
+          "rule_id": "udyam_micro.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/"
+        }
+      ],
+      "document_checklist": [],
+      "field_mappings": {},
+      "scheme_id": "udyam_micro"
+    },
+    {
+      "checklist_text": {
+        "en": "udyam_small_ceiling\nNo checklist is recorded here. Confirm documents on the portal.",
+        "ta": "udyam_small_ceiling\nஇங்கு ஆவணப் பட்டியல் இல்லை. இணையதளத்தில் சரிபார்க்கவும்."
+      },
+      "citations": [
+        {
+          "rule_id": "udyam_small_ceiling.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/"
+        },
+        {
+          "rule_id": "udyam_small_ceiling.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/"
+        }
+      ],
+      "document_checklist": [],
+      "field_mappings": {},
+      "scheme_id": "udyam_small_ceiling"
+    },
+    {
+      "checklist_text": {
+        "en": "udyam_medium_ceiling\nNo checklist is recorded here. Confirm documents on the portal.",
+        "ta": "udyam_medium_ceiling\nஇங்கு ஆவணப் பட்டியல் இல்லை. இணையதளத்தில் சரிபார்க்கவும்."
+      },
+      "citations": [
+        {
+          "rule_id": "udyam_medium_ceiling.plant_equipment_investment_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/"
+        },
+        {
+          "rule_id": "udyam_medium_ceiling.classification_turnover_inr.lte",
+          "source_url": "https://udyamregistration.gov.in/"
+        }
+      ],
+      "document_checklist": [],
+      "field_mappings": {},
+      "scheme_id": "udyam_medium_ceiling"
+    }
+  ],
+  "run_id": "tamil-msme"
+}

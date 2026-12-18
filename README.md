@@ -62,6 +62,37 @@ additional category-specific requirements can still apply.
 | fssai_basic | Turnover screen from April 2026 and registration documents |
 | ngo_provisional_registration, ngo_provisional_donation_approval | Form 104 for trusts before activities begin under the Income-tax Act, 2025. Legacy 12A and 80G renewals are outside these routes. |
 
+## Run the pipeline
+
+From the repository root with the environment activated, try the synthetic examples.
+
+```powershell
+python -m src.core.pipeline --sample tamil-msme --dry-run
+python -m src.core.pipeline --sample farmer-pm-kisan --dry-run
+python -m src.core.pipeline --sample ngo-12a-80g --dry-run
+```
+
+For a custom run use `--query -` to read standard input and `--facts-file` for a
+JSON object of confirmed facts using the field names from the catalogue. Supply
+document names only. Keep personal identifiers out of command lines and files.
+Use a new opaque `--run-id` for each new application. The default is random.
+
+Each stage writes a snapshot to `evidence/stage_runs/<run_id>.json`. The trace
+omits free text. A failed or unresolved audit stops the run. Review the cited
+steps and individual route outcomes under the verify result. One passing route
+does not override another route's failure. For a comparison without advancing a
+stopped run, call `import_module("stages.06_refine").review(context, corrections)`
+from Python using `importlib.import_module`. Start a fresh run when corrections
+change which rules apply.
+
+After successful rechecking, the run directory contains `audit_trail.json` and
+the English and Tamil Markdown checklists. Dry runs preview the final automation
+in the trace. Use `--execute` to write local `reminders.json`, `screening.csv` and
+`webhook.json`. The CSV screens the ten synthetic fixtures independently.
+No messages or HTTP requests are sent. Set `--remind-at` to an ISO timestamp with
+a UTC offset. The default personal follow-up is at 09:00 UTC seven calendar
+days later. This is unrelated to government deadlines.
+
 ## Codex Evidence Pack
 
 | Location | Contents |
