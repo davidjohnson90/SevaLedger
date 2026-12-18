@@ -14,7 +14,9 @@ Locale = Literal["en-IN", "ta-IN"]
 Decision = Literal["PASS", "FAIL", "MISSING_DOC", "CONFLICT", "NEEDS_INFO"]
 _URL = TypeAdapter(HttpUrl)
 _SENSITIVE = re.compile(
-    r"(?i)[a-z]{5}[\s-]*\d{4}[\s-]*[a-z]|\d(?:[\s.-]*\d){7,}"
+    r"(?i)[a-z]{5}\d{4}[a-z]|\b[a-z]{5}[\s-]*\d{4}[\s-]*[a-z]\b|"
+    r"\b(?:[a-z][\s-]+){4}[a-z][\s-]*(?:\d[\s-]*){4}[a-z]\b|"
+    r"\d(?:(?:[\s-]*|\.)\d){7,}"
 )
 _PRIVATE_KEY = re.compile(r"(?i)aadha?a?r|pan(?:card|number|no)?$|bank|account|a/c|கணக்கு|ஆதார்")
 
@@ -83,6 +85,7 @@ class SchemeRule(Citation):
 
 
 class SpecifyOutput(Contract):
+    jurisdictions: list[Literal["IN", "IN-TN"]] = Field(default_factory=lambda: ["IN", "IN-TN"])
     candidate_schemes: list[SchemeRule]
     locked_rule_ids: list[Text]
 
@@ -113,6 +116,9 @@ class PlanOutput(Contract):
         return steps
 
 
+VerificationPlan = PlanOutput
+
+
 class BilingualText(Contract):
     en: Text
     ta: Text
@@ -123,6 +129,7 @@ class ApplicationPacket(Contract):
     document_checklist: list[Text]
     field_mappings: dict[Text, Text]
     checklist_text: BilingualText
+    citations: list[Citation] = Field(default_factory=list)
 
 
 class BuildOutput(Contract):
@@ -190,6 +197,25 @@ class AutomateOutput(Contract):
 
 class RunContext(Contract):
     run_id: Text
+    raw_query: str = Field(default="", repr=False)
+    stage: str | None = None
+    status: Literal["SUCCESS", "NEEDS_INFO", "ESCALATE_HUMAN", "FAILURE"] | None = None
+    explanation: str = ""
+    citations: list[Citation] = Field(default_factory=list)
+
+    @field_validator("raw_query")
+    @classmethod
+    def sanitize_query(cls, query: str) -> str:
+        return redact_pii(query)
+
+    @property
+    def result(self) -> Contract | None:
+        if self.stage and self.stage in type(self).model_fields:
+            value = getattr(self, self.stage)
+            if isinstance(value, Contract):
+                return value
+        return None
+
     understand: UnderstandOutput | None = None
     specify: SpecifyOutput | None = None
     plan: PlanOutput | None = None

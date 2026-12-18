@@ -13,6 +13,7 @@ from .schemas import Count, Effort, ModelTelemetry, RunContext, redact_pii
 T = TypeVar("T")
 LOG = Path(__file__).resolve().parents[2] / "evidence" / "model_usage.jsonl"
 TIERS: dict[str, Effort] = {
+    "scheme_matching": "medium",
     "extraction": "low", "formatting": "low",
     "multilingual_synthesis": "medium", "translation": "medium",
     "rule_conflict_analysis": "high", "edge_case_audit": "high", "architecture": "high",
@@ -30,7 +31,7 @@ def call_model(
     context: RunContext, *, stage: str, task: str,
     local: Callable[[], T],
     provider: Callable[[str, Effort], ModelResult[T]] | None = None,
-    log_path: Path = LOG, retries: int = 0,
+    log_path: Path | None = None, retries: int = 0,
 ) -> T:
     """Use SEVALEDGER_MODEL_LOW/MEDIUM/HIGH with an injected, authenticated provider."""
     if retries < 0 or task not in TIERS or not stage.strip():
@@ -39,6 +40,7 @@ def call_model(
     configured = os.getenv(f"SEVALEDGER_MODEL_{effort.upper()}", "").strip()
     offline = os.getenv("SEVALEDGER_OFFLINE") == "1" or not configured or provider is None
     model = f"local-{effort}" if offline else configured
+    log_path = log_path or LOG
     log_path.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(retries + 1):
         start = perf_counter_ns()
