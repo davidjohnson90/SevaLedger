@@ -1,0 +1,139 @@
+- rule_id: udyam_micro.plant_equipment_investment_inr.lte
+  scheme_id: udyam_micro
+  jurisdiction: IN
+  source_url: "https://udyamregistration.gov.in/"
+  required_docs: []
+  field: plant_equipment_investment_inr
+  operator: lte
+  value: 25000000
+
+- rule_id: udyam_micro.classification_turnover_inr.lte
+  scheme_id: udyam_micro
+  jurisdiction: IN
+  source_url: "https://udyamregistration.gov.in/"
+  required_docs: []
+  field: classification_turnover_inr
+  operator: lte
+  value: 100000000
+
+- rule_id: udyam_small_ceiling.plant_equipment_investment_inr.lte
+  scheme_id: udyam_small_ceiling
+  jurisdiction: IN
+  source_url: "https://udyamregistration.gov.in/"
+  required_docs: []
+  field: plant_equipment_investment_inr
+  operator: lte
+  value: 250000000
+
+- rule_id: udyam_small_ceiling.classification_turnover_inr.lte
+  scheme_id: udyam_small_ceiling
+  jurisdiction: IN
+  source_url: "https://udyamregistration.gov.in/"
+  required_docs: []
+  field: classification_turnover_inr
+  operator: lte
+  value: 1000000000
+
+- rule_id: udyam_medium_ceiling.plant_equipment_investment_inr.lte
+  scheme_id: udyam_medium_ceiling
+  jurisdiction: IN
+  source_url: "https://udyamregistration.gov.in/"
+  required_docs: []
+  field: plant_equipment_investment_inr
+  operator: lte
+  value: 1250000000
+
+- rule_id: udyam_medium_ceiling.classification_turnover_inr.lte
+  scheme_id: udyam_medium_ceiling
+  jurisdiction: IN
+  source_url: "https://udyamregistration.gov.in/"
+  required_docs: []
+  field: classification_turnover_inr
+  operator: lte
+  value: 5000000000
+
+- rule_id: pmegp_new.age_years.gt
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=5"
+  required_docs: []
+  field: age_years
+  operator: gt
+  value: 18
+
+- rule_id: pmegp_new.new_project.eq
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=6"
+  required_docs: []
+  field: new_project
+  operator: eq
+  value: true
+
+- rule_id: pmegp_new.unit_received_other_government_subsidy.not_excluded
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=6"
+  required_docs: []
+  field: unit_received_other_government_subsidy
+  operator: not_excluded
+  value: false
+
+- rule_id: pmegp_new.capital_expenditure.eq
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=6"
+  required_docs: []
+  field: capital_expenditure
+  operator: eq
+  value: true
+
+- rule_id: pmegp_new.land_cost_included.not_excluded
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=6"
+  required_docs: []
+  field: land_cost_included
+  operator: not_excluded
+  value: false
+
+- rule_id: pmegp_new.sector.in
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=6"
+  required_docs: []
+  field: sector
+  operator: in
+  value: [manufacturing, business, service]
+
+- rule_id: pmegp_new.education_threshold.eq
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=6"
+  required_docs: []
+  field: passed_class_viii
+  operator: eq
+  value: true
+  when:
+    - {field: sector, operator: in, value: [manufacturing]}
+    - {field: project_cost_inr, operator: gt, value: 1000000}
+
+- rule_id: pmegp_new.service_education.eq
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=6"
+  required_docs: []
+  field: passed_class_viii
+  operator: eq
+  value: true
+  when:
+    - {field: sector, operator: in, value: [business, service]}
+    - {field: project_cost_inr, operator: gt, value: 500000}
+
+- rule_id: pmegp_new.uploads.has_doc
+  scheme_id: pmegp_new
+  jurisdiction: IN
+  source_url: "https://kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf#page=11"
+  required_docs: [photo, project_report]
+  field: documents
+  operator: has_doc

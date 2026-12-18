@@ -1,0 +1,88 @@
+- rule_id: pm_kisan.landholding_farmer_family.eq
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: landholding_farmer_family
+  operator: eq
+  value: true
+
+- rule_id: pm_kisan.institutional_landholder.not_excluded
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: institutional_landholder
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_kisan.family_paid_income_tax_last_assessment_year.not_excluded
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: family_paid_income_tax_last_assessment_year
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_kisan.family_current_or_former_constitutional_post.not_excluded
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: family_current_or_former_constitutional_post
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_kisan.family_listed_elected_or_ministerial_office.not_excluded
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: family_listed_elected_or_ministerial_office
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_kisan.family_covered_public_employee_except_mts_class_iv_group_d.not_excluded
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: family_covered_public_employee_except_mts_class_iv_group_d
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_kisan.family_covered_pension_ge_10000_except_mts_class_iv_group_d.not_excluded
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: family_covered_pension_ge_10000_except_mts_class_iv_group_d
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_kisan.family_listed_registered_practising_professional.not_excluded
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://www.pmkisan.gov.in/?form=MG0AV3"
+  required_docs: []
+  field: family_listed_registered_practising_professional
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_kisan.self_registration.has_doc
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://keralaagriculture.gov.in/wp-content/uploads/2021/03/Revised-SOP-New-registration-dated-02032021.pdf#page=2"
+  required_docs: [land_record_details, aadhaar_copy, passbook_copy]
+  field: documents
+  operator: has_doc
+
+- rule_id: pm_kisan.ekyc_complete.eq
+  scheme_id: pm_kisan
+  jurisdiction: IN
+  source_url: "https://pmkisan.gov.in/?frmapp=yes"
+  required_docs: []
+  field: ekyc_complete
+  operator: eq
+  value: true

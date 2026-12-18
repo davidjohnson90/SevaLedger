@@ -1,0 +1,26 @@
+- rule_id: fssai_basic.annual_turnover_inr.lte
+  scheme_id: fssai_basic
+  jurisdiction: IN
+  source_url: "https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1"
+  required_docs: []
+  field: annual_turnover_inr
+  operator: lte
+  value: 15000000
+
+- rule_id: fssai_basic.registration.has_doc
+  scheme_id: fssai_basic
+  jurisdiction: IN
+  source_url: "https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1"
+  required_docs: [photo, government_photo_id]
+  field: documents
+  operator: has_doc
+
+- rule_id: fssai_basic.different_address.has_doc
+  scheme_id: fssai_basic
+  jurisdiction: IN
+  source_url: "https://foscos.fssai.gov.in/officer/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf#page=1"
+  when:
+    - {field: address_differs_from_photo_id, operator: eq, value: true}
+  required_docs: [business_address_proof]
+  field: documents
+  operator: has_doc

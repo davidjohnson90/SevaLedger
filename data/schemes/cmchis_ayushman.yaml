@@ -1,0 +1,51 @@
+- rule_id: cmchis.annual_family_income_inr.lt.article
+  scheme_id: cmchis
+  jurisdiction: IN-TN
+  source_url: "https://cmchistn.com/services/cmchis-article"
+  required_docs: []
+  field: annual_family_income_inr
+  operator: lt
+  value: 120000
+
+- rule_id: cmchis.enrolment.has_doc
+  scheme_id: cmchis
+  jurisdiction: IN-TN
+  source_url: "https://cmchistn.com/services/cmchis-article"
+  required_docs: [family_card, aadhaar, income_certificate]
+  field: documents
+  operator: has_doc
+
+- rule_id: cmchis.residence_state.eq
+  scheme_id: cmchis
+  jurisdiction: IN-TN
+  source_url: "https://cmchistn.com/enrollment/eligibility-check"
+  required_docs: []
+  field: residence_state
+  operator: eq
+  value: TN
+
+- rule_id: cmchis.annual_family_income_inr.lt
+  scheme_id: cmchis
+  jurisdiction: IN-TN
+  source_url: "https://cmchistn.com/enrollment/eligibility-check"
+  required_docs: []
+  field: annual_family_income_inr
+  operator: lt
+  value: 72000
+
+- rule_id: pmjay_senior.aadhaar_age_years.gte
+  scheme_id: pmjay_senior
+  jurisdiction: IN
+  source_url: "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf#page=1"
+  required_docs: []
+  field: aadhaar_age_years
+  operator: gte
+  value: 70
+
+- rule_id: pmjay_senior.enrolment.has_doc
+  scheme_id: pmjay_senior
+  jurisdiction: IN
+  source_url: "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf#page=1"
+  required_docs: [aadhaar]
+  field: documents
+  operator: has_doc

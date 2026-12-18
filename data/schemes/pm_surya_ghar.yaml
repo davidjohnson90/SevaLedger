@@ -1,0 +1,43 @@
+- rule_id: pm_surya_ghar.indian_citizen.eq
+  scheme_id: pm_surya_ghar
+  jurisdiction: IN
+  source_url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf#page=4"
+  required_docs: []
+  field: indian_citizen
+  operator: eq
+  value: true
+
+- rule_id: pm_surya_ghar.owns_house_with_suitable_roof.eq
+  scheme_id: pm_surya_ghar
+  jurisdiction: IN
+  source_url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf#page=4"
+  required_docs: []
+  field: owns_house_with_suitable_roof
+  operator: eq
+  value: true
+
+- rule_id: pm_surya_ghar.valid_electricity_connection.eq
+  scheme_id: pm_surya_ghar
+  jurisdiction: IN
+  source_url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf#page=4"
+  required_docs: []
+  field: valid_electricity_connection
+  operator: eq
+  value: true
+
+- rule_id: pm_surya_ghar.other_solar_panel_subsidy.not_excluded
+  scheme_id: pm_surya_ghar
+  jurisdiction: IN
+  source_url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf#page=4"
+  required_docs: []
+  field: other_solar_panel_subsidy
+  operator: not_excluded
+  value: false
+
+- rule_id: pm_surya_ghar.post_commissioning_claim.has_doc
+  scheme_id: pm_surya_ghar
+  jurisdiction: IN
+  source_url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010757&lang=1&reg=3"
+  required_docs: [commissioning_report, cancelled_cheque]
+  field: documents
+  operator: has_doc

@@ -1,0 +1,87 @@
+- rule_id: mudra_shishu.micro_enterprise.eq
+  scheme_id: mudra_shishu
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: micro_enterprise
+  operator: eq
+  value: true
+
+- rule_id: mudra_shishu.purpose.in
+  scheme_id: mudra_shishu
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: purpose
+  operator: in
+  value: [non_agricultural, allied_agriculture]
+
+- rule_id: mudra_shishu.loan_amount_inr.gt
+  scheme_id: mudra_shishu
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: loan_amount_inr
+  operator: gt
+  value: 0
+
+- rule_id: mudra_shishu.loan_amount_inr.lte
+  scheme_id: mudra_shishu
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: loan_amount_inr
+  operator: lte
+  value: 50000
+
+- rule_id: mudra_shishu.bob_application.has_doc
+  scheme_id: mudra_shishu
+  jurisdiction: IN
+  source_url: "https://bankofbaroda.bank.in/loans/pradhan-mantri-mudra-yojana"
+  required_docs: [identity_proof, residence_proof, business_identity_and_address, photo, loan_requirement_proof]
+  field: documents
+  operator: has_doc
+
+- rule_id: mudra_kishore.micro_enterprise.eq
+  scheme_id: mudra_kishore
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: micro_enterprise
+  operator: eq
+  value: true
+
+- rule_id: mudra_kishore.purpose.in
+  scheme_id: mudra_kishore
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: purpose
+  operator: in
+  value: [non_agricultural, allied_agriculture]
+
+- rule_id: mudra_kishore.loan_amount_inr.gt
+  scheme_id: mudra_kishore
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: loan_amount_inr
+  operator: gt
+  value: 50000
+
+- rule_id: mudra_kishore.loan_amount_inr.lte
+  scheme_id: mudra_kishore
+  jurisdiction: IN
+  source_url: "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+  required_docs: []
+  field: loan_amount_inr
+  operator: lte
+  value: 500000
+
+- rule_id: mudra_kishore.bob_application.has_doc
+  scheme_id: mudra_kishore
+  jurisdiction: IN
+  source_url: "https://bankofbaroda.bank.in/loans/pradhan-mantri-mudra-yojana"
+  required_docs: [identity_proof, residence_proof, business_identity_and_address, photo, loan_requirement_proof]
+  field: documents
+  operator: has_doc

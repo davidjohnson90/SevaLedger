@@ -1,0 +1,69 @@
+- rule_id: ngo_provisional_registration.registered_in_india.eq
+  scheme_id: ngo_provisional_registration
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: []
+  field: registered_in_india
+  operator: eq
+  value: true
+
+- rule_id: ngo_provisional_registration.purpose.in
+  scheme_id: ngo_provisional_registration
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: []
+  field: purpose
+  operator: in
+  value: [charitable, religious]
+
+- rule_id: ngo_provisional_registration.previous_registration_12a_12aa_12ab_10_23c_or_332.not_excluded
+  scheme_id: ngo_provisional_registration
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: []
+  field: previous_registration_12a_12aa_12ab_10_23c_or_332
+  operator: not_excluded
+  value: false
+
+- rule_id: ngo_provisional_registration.activities_started.not_excluded
+  scheme_id: ngo_provisional_registration
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: []
+  field: activities_started
+  operator: not_excluded
+  value: false
+
+- rule_id: ngo_provisional_registration.trust_application.has_doc
+  scheme_id: ngo_provisional_registration
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: [self_certified_trust_deed, proposed_activities_note]
+  field: documents
+  operator: has_doc
+
+- rule_id: ngo_provisional_donation_approval.registered_npo.eq
+  scheme_id: ngo_provisional_donation_approval
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: []
+  field: registered_npo
+  operator: eq
+  value: true
+
+- rule_id: ngo_provisional_donation_approval.activities_started.not_excluded
+  scheme_id: ngo_provisional_donation_approval
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: []
+  field: activities_started
+  operator: not_excluded
+  value: false
+
+- rule_id: ngo_provisional_donation_approval.trust_application.has_doc
+  scheme_id: ngo_provisional_donation_approval
+  jurisdiction: IN
+  source_url: "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form104%26106"
+  required_docs: [self_certified_trust_deed, proposed_activities_note]
+  field: documents
+  operator: has_doc

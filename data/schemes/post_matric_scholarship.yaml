@@ -1,0 +1,43 @@
+- rule_id: post_matric_sc_mh.residence_state.eq
+  scheme_id: post_matric_sc_mh
+  jurisdiction: IN-MH
+  source_url: "https://www.mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ACE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B"
+  required_docs: []
+  field: residence_state
+  operator: eq
+  value: MH
+
+- rule_id: post_matric_sc_mh.category.in
+  scheme_id: post_matric_sc_mh
+  jurisdiction: IN-MH
+  source_url: "https://www.mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ACE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B"
+  required_docs: []
+  field: category
+  operator: in
+  value: [SC, Navbouddha]
+
+- rule_id: post_matric_sc_mh.passed_matric.eq
+  scheme_id: post_matric_sc_mh
+  jurisdiction: IN-MH
+  source_url: "https://www.mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ACE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B"
+  required_docs: []
+  field: passed_matric
+  operator: eq
+  value: true
+
+- rule_id: post_matric_sc_mh.annual_family_income_inr.lte
+  scheme_id: post_matric_sc_mh
+  jurisdiction: IN-MH
+  source_url: "https://www.mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ACE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B"
+  required_docs: []
+  field: annual_family_income_inr
+  operator: lte
+  value: 250000
+
+- rule_id: post_matric_sc_mh.application.has_doc
+  scheme_id: post_matric_sc_mh
+  jurisdiction: IN-MH
+  source_url: "https://www.mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ACE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B"
+  required_docs: [tahsildar_income_certificate, caste_certificate, last_exam_marksheet, ssc_or_hsc_marksheet]
+  field: documents
+  operator: has_doc

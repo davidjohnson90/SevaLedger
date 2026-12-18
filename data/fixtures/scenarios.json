@@ -1,0 +1,177 @@
+[
+  {
+    "scheme_id": "pm_kisan",
+    "profile": {
+      "raw_query": "நான் நிலம் வைத்துள்ள விவசாயி. கடந்த மதிப்பீட்டு ஆண்டில் என் மனைவி வருமான வரி செலுத்தினார்.",
+      "detected_locale": "ta-IN",
+      "extracted_fields": {
+        "landholding_farmer_family": true,
+        "institutional_landholder": false,
+        "family_paid_income_tax_last_assessment_year": true,
+        "family_current_or_former_constitutional_post": false,
+        "family_listed_elected_or_ministerial_office": false,
+        "family_covered_public_employee_except_mts_class_iv_group_d": false,
+        "family_covered_pension_ge_10000_except_mts_class_iv_group_d": false,
+        "family_listed_registered_practising_professional": false,
+        "ekyc_complete": true,
+        "documents": ["land_record_details", "aadhaar_copy", "passbook_copy"]
+      }
+    },
+    "expected_status": "FAILURE"
+  },
+  {
+    "scheme_id": "udyam_micro",
+    "profile": {
+      "raw_query": "Our textile unit has ₹2.5 crore in equipment and ₹10 crore classification turnover.",
+      "detected_locale": "en-IN",
+      "extracted_fields": {
+        "plant_equipment_investment_inr": 25000000,
+        "classification_turnover_inr": 100000000
+      }
+    },
+    "expected_status": "SUCCESS"
+  },
+  {
+    "scheme_id": "pmegp_new",
+    "profile": {
+      "raw_query": "I am opening a repair shop with a ₹6 lakh project. I still need to prepare my report.",
+      "detected_locale": "en-IN",
+      "extracted_fields": {
+        "age_years": 28,
+        "new_project": true,
+        "unit_received_other_government_subsidy": false,
+        "capital_expenditure": true,
+        "land_cost_included": false,
+        "sector": "service",
+        "project_cost_inr": 600000,
+        "passed_class_viii": true,
+        "documents": [
+          "photo"
+        ]
+      }
+    },
+    "expected_status": "NEEDS_INFO"
+  },
+  {
+    "scheme_id": "cmchis",
+    "profile": {
+      "raw_query": "நாங்கள் மதுரையில் வசிக்கிறோம். ஆண்டு குடும்ப வருமானம் ரூ. 90,000. காப்பீடு கிடைக்குமா?",
+      "detected_locale": "ta-IN",
+      "extracted_fields": {
+        "residence_state": "TN",
+        "annual_family_income_inr": 90000,
+        "documents": [
+          "family_card",
+          "aadhaar",
+          "income_certificate"
+        ]
+      }
+    },
+    "expected_status": "ESCALATE_HUMAN"
+  },
+  {
+    "scheme_id": "pmjay_senior",
+    "profile": {
+      "raw_query": "என் தாயாருக்கு 70 வயது. ஆயுஷ்மான் அட்டை பெற முடியுமா?",
+      "detected_locale": "ta-IN",
+      "extracted_fields": {
+        "aadhaar_age_years": 70,
+        "documents": [
+          "aadhaar"
+        ]
+      }
+    },
+    "expected_status": "SUCCESS"
+  },
+  {
+    "scheme_id": "post_matric_sc_mh",
+    "profile": {
+      "raw_query": "I passed SSC in Pune. My family earns exactly ₹2.5 lakh.",
+      "detected_locale": "en-IN",
+      "extracted_fields": {
+        "residence_state": "MH",
+        "category": "SC",
+        "passed_matric": true,
+        "annual_family_income_inr": 250000,
+        "documents": [
+          "tahsildar_income_certificate",
+          "caste_certificate",
+          "last_exam_marksheet",
+          "ssc_or_hsc_marksheet"
+        ]
+      }
+    },
+    "expected_status": "SUCCESS"
+  },
+  {
+    "scheme_id": "pm_surya_ghar",
+    "profile": {
+      "raw_query": "My rooftop system in Salem is commissioned. Does my earlier subsidy matter?",
+      "detected_locale": "en-IN",
+      "extracted_fields": {
+        "indian_citizen": true,
+        "owns_house_with_suitable_roof": true,
+        "valid_electricity_connection": true,
+        "documents": [
+          "commissioning_report",
+          "cancelled_cheque"
+        ]
+      }
+    },
+    "expected_status": "NEEDS_INFO"
+  },
+  {
+    "scheme_id": "mudra_shishu",
+    "profile": {
+      "raw_query": "I need ₹50,000 from Bank of Baroda for my tailoring business.",
+      "detected_locale": "en-IN",
+      "extracted_fields": {
+        "micro_enterprise": true,
+        "purpose": "non_agricultural",
+        "loan_amount_inr": 50000,
+        "documents": [
+          "identity_proof",
+          "residence_proof",
+          "business_identity_and_address",
+          "photo",
+          "loan_requirement_proof"
+        ]
+      }
+    },
+    "expected_status": "SUCCESS"
+  },
+  {
+    "scheme_id": "fssai_basic",
+    "profile": {
+      "raw_query": "My food shop turns over ₹1.5 crore. The shop address differs from my ID.",
+      "detected_locale": "en-IN",
+      "extracted_fields": {
+        "annual_turnover_inr": 15000000,
+        "address_differs_from_photo_id": true,
+        "documents": [
+          "photo",
+          "government_photo_id"
+        ]
+      }
+    },
+    "expected_status": "NEEDS_INFO"
+  },
+  {
+    "scheme_id": "ngo_provisional_registration",
+    "profile": {
+      "raw_query": "Our new charitable trust in Chennai has not started operations. Can we prepare Form 104?",
+      "detected_locale": "en-IN",
+      "extracted_fields": {
+        "registered_in_india": true,
+        "purpose": "charitable",
+        "previous_registration_12a_12aa_12ab_10_23c_or_332": false,
+        "activities_started": false,
+        "documents": [
+          "self_certified_trust_deed",
+          "proposed_activities_note"
+        ]
+      }
+    },
+    "expected_status": "SUCCESS"
+  }
+]
